@@ -55,3 +55,20 @@ Verify a production build with:
 ```bash
 npm run build
 ```
+
+## Reviewed roster media mentions
+
+The shared six-athlete integration uses Neon PostgreSQL for durable master News
+records and reviewed many-to-many athlete links. A persistent Python queue matches
+each shared source against the roster, with OS-authenticated human content and
+mapping approval. The existing Vynce ID, News content and athlete routes are
+preserved; Langston's requested route alias redirects to his existing profile.
+All 25 registered source ecosystems remain disabled pending verified ingestion.
+Live publishing is disabled
+by default; no database or runner has been deployed.
+
+See [the setup and staging runbook](tools/nxtg3n-media-monitor/docs/WEBSITE_SETUP.md)
+for exact environment names, migration/test commands, Vercel configuration,
+persistent-worker installation, approval limitations and manual kill switches.
+See [source verification status](tools/nxtg3n-media-monitor/docs/SOURCE_VERIFICATION.md)
+before enabling any source.

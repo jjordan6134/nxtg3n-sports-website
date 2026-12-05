@@ -1,0 +1,89 @@
+{
+  "agency_id": "nxtg3n",
+  "athletes": [
+    {
+      "athlete_id": "93c89e32-08a3-4f4a-a56b-4035942ca85e",
+      "slug": "vynce-overshown",
+      "player_name": "Vynce Overshown",
+      "aliases": ["Vynce Overshown"],
+      "team_keywords": ["King University", "King Tornado", "Mid Michigan"],
+      "affiliations": [{"name": "King University", "from": null, "until": null}, {"name": "Mid Michigan College", "from": null, "until": null}],
+      "rss_urls": [],
+      "source_ids": ["king-athletics", "king-mbb-x", "tornado-x", "tornado-hudl", "conference-digital", "bristol", "johnson-city", "kingsport", "wcyb", "wjhl", "espn-tricities", "wxsm"],
+      "verified_external_ids": [],
+      "require_identity_anchor": false,
+      "active": true
+    },
+    {
+      "athlete_id": "6bcc5e6d-25e5-4d6e-b6ea-26789ad92803",
+      "slug": "darrion-brooks",
+      "player_name": "Darrion Brooks",
+      "aliases": ["Darrion Brooks"],
+      "team_keywords": ["Allegany College of Maryland", "ACM Trojans"],
+      "affiliations": [{"name": "Allegany College of Maryland Trojans", "from": null, "until": null}],
+      "rss_urls": [],
+      "source_ids": ["acm-athletics", "acm-streams", "cumberland-times-news"],
+      "verified_external_ids": [
+        {"provider": "ACM Athletics", "id": "776", "url": "https://acmtrojans.com/sports/mens-basketball/roster/darrion-brooks/776", "verified_at": "2026-10-27", "verification_note": "Existing website roster link /624 redirected to /776; name, position and hometown agree. Identity metadata only, not a verified news ingestion route."}
+      ],
+      "require_identity_anchor": false,
+      "active": true
+    },
+    {
+      "athlete_id": "c0ef71c0-9479-42e5-b65a-d38613478891",
+      "slug": "demarcus-barr",
+      "player_name": "De'Marcus Barr",
+      "aliases": ["De'Marcus Barr", "DeMarcus Barr", "De Marcus Barr"],
+      "team_keywords": ["SEMO Prep", "Huskies"],
+      "required_team_keywords": ["SEMO Prep"],
+      "excluded_team_keywords": ["SEMO Redhawks", "Southeast Missouri State", "Redhawks"],
+      "affiliations": [{"name": "SEMO Prep Huskies", "from": null, "until": null}],
+      "rss_urls": [],
+      "source_ids": ["semo-prep-streams", "cape-girardeau-sports", "semo-prep-x"],
+      "verified_external_ids": [],
+      "require_identity_anchor": false,
+      "require_team_context": true,
+      "active": true
+    },
+    {
+      "athlete_id": "f0937418-9e90-42cf-89e2-e74da47a473a",
+      "slug": "marquis-carver-smith",
+      "player_name": "Marquis Carver-Smith",
+      "aliases": ["Marquis Carver-Smith", "Marquis Carver Smith"],
+      "team_keywords": ["Truman State", "Truman Bulldogs"],
+      "affiliations": [{"name": "Truman State University Bulldogs", "from": null, "until": null}],
+      "rss_urls": [],
+      "source_ids": ["truman-athletics", "glvc-network", "kirksville-daily-express"],
+      "verified_external_ids": [],
+      "require_identity_anchor": false,
+      "active": true
+    },
+    {
+      "athlete_id": "27e528ef-6045-41cc-9aef-2c3116800eb2",
+      "slug": "langston-wilson",
+      "route_aliases": ["langston-j-wilson"],
+      "player_name": "Langston J. Wilson",
+      "aliases": ["Langston J. Wilson", "Langston Wilson", "Langston Jake Wilson"],
+      "team_keywords": ["BC Gargždai", "Gargzdai", "Gargždų", "Gargzdu", "Milwaukee", "Washington", "KK Pelister"],
+      "affiliations": [{"name": "BC Gargždai", "from": null, "until": null}, {"name": "Milwaukee", "from": null, "until": null}, {"name": "Washington", "from": null, "until": null}, {"name": "KK Pelister", "from": null, "until": null}],
+      "rss_urls": [],
+      "source_ids": ["lkl-tv", "eurobasket", "lithuanian-pro"],
+      "verified_external_ids": [],
+      "require_identity_anchor": false,
+      "active": true
+    },
+    {
+      "athlete_id": "3da4f824-d708-47e8-8540-38b561533447",
+      "slug": "caleb-coleman",
+      "player_name": "Caleb Coleman",
+      "aliases": ["Caleb Coleman"],
+      "team_keywords": ["Prairie View", "BF Majestics", "Rwanda"],
+      "affiliations": [{"name": "Professional / International circuit", "from": null, "until": null}, {"name": "BF Majestics", "from": null, "until": null}, {"name": "Prairie View A&M", "from": null, "until": null}],
+      "rss_urls": [],
+      "source_ids": ["eurobasket", "fiba-transactions"],
+      "verified_external_ids": [],
+      "require_identity_anchor": true,
+      "active": true
+    }
+  ]
+}

@@ -13,6 +13,8 @@ import { athletes } from "@/data/athletes";
 import { articleResources } from "@/data/article-resources";
 import { ConversionLink } from "@/components/conversion-paths";
 import { ConversionPageView } from "@/components/conversion-page-view";
+import { publishedNews } from "@/lib/published-news";
+import { NewsSource } from "@/components/news-source";
 
 export function generateStaticParams() {
   return newsItems.map((item) => ({ slug: item.slug }));
@@ -20,7 +22,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = newsItems.find((item) => item.slug === slug);
+  const article = (await publishedNews()).find((item) => item.slug === slug);
   const metadataTitles: Record<string, string> = {
     "athlete-content-strategy": "Build an Athlete Content Strategy with Focus",
     "financial-literacy-for-athletes": "Financial Literacy for Athletes: Start Early",
@@ -41,6 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function NewsStoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const newsItems = await publishedNews();
   const article = newsItems.find((item) => item.slug === slug);
 
   if (!article) {
@@ -49,7 +52,8 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
 
   const related = newsItems.filter((item) => item.slug !== article.slug).slice(0, 2);
   const index = newsItems.findIndex((item) => item.slug === article.slug);
-  const relatedAthlete = article.relatedAthlete ? athletes.find((item) => item.name === article.relatedAthlete) : undefined;
+  const relatedAthletes = athletes.filter((item) => article.athleteIds
+    ? article.athleteIds.includes(item.id ?? "") : item.name === article.relatedAthlete);
   const resource = articleResources[article.slug];
   const headings = ["Analysis and context", ...(resource ? ["Practical takeaway", "Action checklist", "Frequently asked questions"] : [])];
   const readingTime = estimateReadingTime([...article.content, resource?.takeaway ?? "", ...(resource?.checklist ?? []), ...(resource?.faqs.flatMap((item) => [item.question, item.answer]) ?? [])]);
@@ -67,6 +71,7 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
       </div>
 
       <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl">{article.title}</h1>
+      <NewsSource item={article} />
 
       <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[#C7CCD6]"><span>{article.author}</span><span>•</span>{article.publishedAt ? <><time dateTime={article.publishedAt}>{new Date(article.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time><span>•</span></> : <span>NXTG3N Guide</span>}<span>{readingTime}</span></div>
 
@@ -101,7 +106,7 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
         <div className="mt-5 flex flex-wrap gap-3"><ConversionLink label="Apply for Representation" href="/apply" location="news_story" className="rounded-full bg-[#1F6AE1] px-4 py-2.5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AFF7D]" /><ConversionLink label="Partner With an Athlete" href="/talent" location="news_story" className="rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AFF7D]" /></div>
       </section>
 
-      {relatedAthlete ? <section className="mt-8 rounded-[2rem] border border-[#2AFF7D]/20 bg-[#101722] p-6"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2AFF7D]">Related athlete</p><h2 className="mt-2 text-2xl font-black text-white">{relatedAthlete.name}</h2><p className="mt-2 text-[#C7CCD6]">{relatedAthlete.profile}</p><a href={`/talent/${relatedAthlete.slug}`} className="mt-4 inline-flex text-sm font-semibold text-[#2AFF7D]">View athlete profile</a></section> : null}
+      {relatedAthletes.map((relatedAthlete) => <section key={relatedAthlete.slug} className="mt-8 rounded-[2rem] border border-[#2AFF7D]/20 bg-[#101722] p-6"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2AFF7D]">Related athlete</p><h2 className="mt-2 text-2xl font-black text-white">{relatedAthlete.name}</h2><p className="mt-2 text-[#C7CCD6]">{relatedAthlete.profile}</p><a href={`/talent/${relatedAthlete.slug}`} className="mt-4 inline-flex text-sm font-semibold text-[#2AFF7D]">View athlete profile</a></section>)}
       <div className="mt-10 flex flex-wrap justify-between gap-4 border-y border-white/10 py-6">{index > 0 ? <a href={`/news/${newsItems[index - 1].slug}`} className="text-sm font-semibold text-[#C7CCD6] hover:text-white">Previous article</a> : <span />}{index < newsItems.length - 1 ? <a href={`/news/${newsItems[index + 1].slug}`} className="text-sm font-semibold text-[#C7CCD6] hover:text-white">Next article</a> : null}</div>
       <section className="mt-10 rounded-[2rem] border border-[#1F6AE1]/30 bg-[#101722] p-6"><h2 className="text-2xl font-black text-white">Build what comes next</h2><p className="mt-2 text-[#C7CCD6]">NXTG3N helps athletes and brands approach development, storytelling, and partnerships with clarity.</p><div className="mt-5 flex flex-wrap gap-3"><PrimaryButton href="/apply">Join NXTG3N</PrimaryButton><SecondaryButton href="/contact">Partner with NXTG3N</SecondaryButton></div></section>
       <BackToTop />

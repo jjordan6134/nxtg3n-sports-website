@@ -1,0 +1,11 @@
+[Unit]
+Description=Run NXTG3N media monitor every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+RandomizedDelaySec=30
+Unit=nxtg3n-media-monitor.service
+
+[Install]
+WantedBy=timers.target

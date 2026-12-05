@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "tsx --test src/lib/*.test.ts",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
     "db:migrate:commerce": "node --env-file-if-exists=.env.local scripts/migrate-commerce.mjs"
   },
   "dependencies": {
