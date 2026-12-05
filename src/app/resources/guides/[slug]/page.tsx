@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { BrandImage } from "@/components/brand-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthorCard } from "@/components/author-card";
@@ -46,7 +46,7 @@ export default async function NilGuidePage({ params }: { params: Promise<{ slug:
       <h1 className="mt-6 text-4xl font-black tracking-tight text-white sm:text-6xl">{guide.title}</h1>
       <p className="mt-5 max-w-4xl text-lg leading-8 text-[#C7CCD6]">{guide.description}</p>
       <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#9AA3B2]"><Link href={`/authors/${author.slug}`} className="font-bold text-white hover:text-[#2AFF7D]">By {author.name}</Link><span>Published {new Date(`${guide.publishedAt}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span><span>Reviewed {new Date(`${guide.reviewedAt}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span><span>{guide.readMinutes} min read</span></div>
-      <div className="relative mt-10 h-64 overflow-hidden rounded-[2rem] border border-white/10 bg-[#101722] sm:h-96"><Image src={guide.image} alt={`${guide.title} editorial illustration`} fill priority sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#0B0E11]/55 via-transparent to-transparent" /></div>
+      <div className="relative mt-10 h-64 overflow-hidden rounded-[2rem] border border-white/10 bg-[#101722] sm:h-96"><BrandImage src={guide.image} alt={`${guide.category} educational illustration`} fill priority sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-[#0B0E11]/55 via-transparent to-transparent" /></div>
 
       <section className="mt-8 rounded-[2rem] border border-[#2AFF7D]/25 bg-[#101722] p-6 sm:p-8"><p className="text-xs font-black uppercase tracking-[0.2em] text-[#2AFF7D]">Key takeaways</p><ul className="mt-5 grid gap-3 md:grid-cols-2">{guide.keyTakeaways.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-[#D7DBE4]"><span className="font-black text-[#2AFF7D]">✓</span>{item}</li>)}</ul></section>
 

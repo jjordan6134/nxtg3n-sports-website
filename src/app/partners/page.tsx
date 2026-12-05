@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { BrandImage } from "@/components/brand-image";
 import Link from "next/link";
 import { AthletePartnershipDialog } from "@/components/athlete-partnership-form";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/json-ld";
@@ -66,7 +66,7 @@ export default function PartnersPage() {
             {athletes.slice(0, 4).map((athlete) => (
               <Link key={athlete.slug} href={`/talent/${athlete.slug}`} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E11] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AFF7D]">
                 <div className="relative h-32 bg-[#0F151B]">
-                  <Image src={athlete.imagePath} alt={`${athlete.name} athlete profile`} fill sizes="(max-width: 768px) 50vw, 16rem" className={athlete.imageFit === "contain" ? "object-contain" : "object-cover"} style={{ objectPosition: athlete.imagePosition ?? "50% 50%" }} />
+                  <BrandImage src={athlete.imagePath} alt={`${athlete.name} athlete profile`} fill sizes="(max-width: 768px) 50vw, 16rem" className="object-contain" style={{ objectPosition: athlete.imagePosition ?? "50% 50%" }} />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E11] via-transparent to-transparent" aria-hidden="true" />
                 </div>
                 <div className="p-3"><p className="font-bold text-white group-hover:text-[#2AFF7D]">{athlete.name}</p><p className="mt-1 text-xs text-[#C7CCD6]">{athlete.position} · {athlete.status}</p></div>

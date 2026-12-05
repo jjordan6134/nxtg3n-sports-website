@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BrandImage } from "@/components/brand-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AthleteOneSheetControls } from "@/components/athlete-one-sheet-controls";
@@ -44,7 +45,7 @@ export default async function AthleteOneSheetPage({ params }: { params: Promise<
 
         <section className="grid gap-7 py-7 md:grid-cols-[17rem_1fr]">
           <div>
-            <div className="relative h-[23rem] overflow-hidden rounded-2xl border border-white/10 bg-[#101722]"><Image src={athlete.imagePath} alt={`${athlete.name} athlete photo`} fill sizes="17rem" className={athlete.imageFit === "contain" ? "object-contain" : "object-cover"} style={{ objectPosition: athlete.imagePosition ?? "50% 50%" }} priority /></div>
+            <div className="relative h-[23rem] overflow-hidden rounded-2xl border border-white/10 bg-[#101722]"><BrandImage src={athlete.imagePath} alt={`${athlete.name} athlete photo`} fill sizes="17rem" className="object-contain" style={{ objectPosition: athlete.imagePosition ?? "50% 50%" }} priority /></div>
             <div className="mt-4 rounded-2xl border border-[#1F6AE1]/30 bg-[#1F6AE1]/10 p-4"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2AFF7D]">Partnership contact</p><p className="mt-2 text-sm font-bold text-white">{brand.legalName}</p><a href={`mailto:${brand.email}`} className="mt-1 block break-all text-xs text-[#C7CCD6]">{brand.email}</a></div>
           </div>
 

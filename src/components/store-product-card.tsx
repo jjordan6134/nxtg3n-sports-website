@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandImage } from "@/components/brand-image";
 import { getProductPrice, plainTextDescription, type PrintifyProduct } from "@/lib/printify";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -11,7 +11,7 @@ export function StoreProductCard({ product }: { product: PrintifyProduct }) {
     <article className="group overflow-hidden rounded-[2rem] border border-white/10 bg-[#101722] transition hover:-translate-y-1 hover:border-[#2AFF7D]/40">
       <Link href={`/store/${product.id}`} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AFF7D]">
         <div className="relative aspect-square overflow-hidden bg-white">
-          {image ? <Image src={image.src} alt={product.title} fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-3 transition duration-500 group-hover:scale-[1.03]" /> : <div className="flex h-full items-center justify-center text-sm font-semibold text-black/50">NXTG3N merchandise</div>}
+          <BrandImage src={image?.src} alt={product.title} fill sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-3 transition duration-500 group-hover:scale-[1.03]" />
         </div>
         <div className="p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2AFF7D]">NXTG3N Merch</p>

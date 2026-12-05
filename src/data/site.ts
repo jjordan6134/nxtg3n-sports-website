@@ -52,31 +52,43 @@ export const trustPillars = [
 export const serviceItems = [
   {
     title: "NIL Education & Strategy",
+    image: "/images/editorial/nil-education.png",
+    imageAlt: "Illustration of an athlete discussing a plan with an advisor",
     description:
       "Clear guidance around rights, decision-making, partnerships, and sustainable brand growth.",
   },
   {
     title: "Personal Branding",
+    image: "/images/editorial/athlete-branding.png",
+    imageAlt: "Illustration of an athlete in a media production studio",
     description:
       "Identity, content direction, and reputation strategy built for long-term credibility.",
   },
   {
     title: "AI Training & Automation",
+    image: "/images/editorial/ai-technology.png",
+    imageAlt: "Illustration of an athlete reviewing digital performance analysis",
     description:
       "Practical workflows for content, performance, and personal productivity using emerging tools.",
   },
   {
     title: "Financial Literacy",
+    image: "/images/editorial/financial-literacy.png",
+    imageAlt: "Illustration of an athlete reviewing a financial chart",
     description:
       "Budgeting, ownership education, and money habits designed for athletes and families.",
   },
   {
     title: "Athlete Development",
+    image: "/images/editorial/athlete-news.png",
+    imageAlt: "Illustration of a basketball player shooting in an arena",
     description:
       "Performance planning, discipline systems, and competitive growth beyond just the stat sheet.",
   },
   {
     title: "Career & Legacy Planning",
+    image: "/images/editorial/career-development.png",
+    imageAlt: "Illustration of a basketball player entering an arena",
     description:
       "A roadmap for what comes after sports, including education, transitions, and long-term value.",
   },

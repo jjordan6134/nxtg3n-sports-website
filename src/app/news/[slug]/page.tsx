@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { BrandImage } from "@/components/brand-image";
 import { notFound } from "next/navigation";
 
 import { estimateReadingTime, getNewsImage, newsItems } from "@/data/news";
@@ -73,9 +73,9 @@ export default async function NewsStoryPage({ params }: { params: Promise<{ slug
       <div className="mt-10 rounded-[2rem] border border-white/10 bg-[#101722] p-6 sm:p-8">
         <ArticleReadingTools headings={headings} />
         <div className="relative h-64 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0B0E11] sm:h-80">
-          <Image
+          <BrandImage
             src={getNewsImage(article)}
-            alt={`${article.title} editorial illustration`}
+            alt={article.imagePath ? `${article.relatedAthlete ?? article.title} editorial image` : `${article.category} editorial illustration`}
             fill
             priority
             sizes="(max-width: 896px) 100vw, 896px"

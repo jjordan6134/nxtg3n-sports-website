@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { BrandImage } from "@/components/brand-image";
+import { athletes } from "@/data/athletes";
 import { mediaItems, type MediaItem, type MediaType, getAthleteName } from "@/data/media";
 import { trackMediaEvent } from "@/lib/analytics";
 import { EmbeddedMediaPlayer, MediaDevelopmentState, SocialMediaCard } from "@/components/media-experience";
@@ -23,9 +24,13 @@ function mediaTypeLabel(type: MediaType) {
 
 export function MediaCard({ item, location = "media_hub" }: { item: MediaItem; location?: string }) {
   const athleteName = getAthleteName(item.athleteSlug);
+  const athlete = athletes.find((entry) => entry.slug === item.athleteSlug);
+  const image = item.type === "photo" && item.thumbnail?.startsWith("/") ? item.thumbnail : athlete?.imagePath;
   return (
     <article className="flex min-h-[18rem] flex-col rounded-[2rem] border border-white/10 bg-[#101722] p-6">
-      {item.type === "photo" && item.thumbnail ? <Image src={item.thumbnail} alt={item.altText ?? item.title} width={640} height={360} sizes="(max-width: 768px) 100vw, 24rem" className="mb-5 max-h-64 w-auto max-w-[24rem] self-center rounded-2xl object-contain" style={{ objectPosition: item.thumbnailPosition ?? "50% 50%" }} /> : <div className="mb-5 flex aspect-video items-center justify-center rounded-2xl border border-[#1F6AE1]/30 bg-[radial-gradient(circle_at_top,_rgba(31,106,225,0.3),_transparent_60%),linear-gradient(135deg,_#101722,_#070B0F)] text-xs font-semibold uppercase tracking-[0.2em] text-[#2AFF7D]">{mediaTypeLabel(item.type)}</div>}
+      <div className="relative mb-5 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E11]">
+        <BrandImage src={image} alt={athlete ? `${athlete.name} athlete photo` : "NXTG3N Sports logo"} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-contain" style={{ objectPosition: item.thumbnailPosition ?? athlete?.imagePosition ?? "50% 50%" }} />
+      </div>
       <div className="flex items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#2AFF7D]"><span>{mediaTypeLabel(item.type)}</span>{item.featured ? <span className="text-[#C7CCD6]">Featured</span> : null}</div>
       <h3 className="mt-3 text-xl font-black text-white">{item.title}</h3>
       {item.description ? <p className="mt-3 text-sm leading-6 text-[#C7CCD6]">{item.description}</p> : null}

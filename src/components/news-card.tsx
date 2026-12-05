@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandImage } from "@/components/brand-image";
 import { getNewsImage, type NewsItem } from "@/data/news";
 
 export function NewsCard({ item }: { item: NewsItem }) {
@@ -12,9 +12,9 @@ export function NewsCard({ item }: { item: NewsItem }) {
         <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#2AFF7D]">{item.label}</span>
       </div>
       <div className="relative h-40 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E11]">
-        <Image
+        <BrandImage
           src={getNewsImage(item)}
-          alt={`${item.title} editorial illustration`}
+          alt={item.imagePath ? `${item.relatedAthlete ?? item.title} editorial image` : `${item.category} editorial illustration`}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className={`${item.imageFit === "contain" ? "object-contain" : "object-cover"} transition duration-500 group-hover:scale-[1.03]`}

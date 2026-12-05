@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AthleteCard } from "@/components/athlete-card";
+import { BrandImage } from "@/components/brand-image";
 import { NewsCard } from "@/components/news-card";
 import { PrimaryButton, SecondaryButton, SectionHeading } from "@/components/ui";
 import { athletes, featuredAthletes } from "@/data/athletes";
@@ -62,12 +63,12 @@ export default function HomePage() {
                 {featuredAthletes.map((athlete) => (
                   <div key={athlete.slug} className="rounded-2xl border border-white/10 bg-[#0B0E11] p-4">
                     <div className="relative mb-4 h-20 overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(31,106,225,0.25),_transparent_60%),linear-gradient(135deg,_#101722,_#070B0F)]">
-                      <Image
+                      <BrandImage
                         src={athlete.imagePath}
                         alt={athlete.slug === "marquis-carver-smith" ? `${athlete.name} action photo` : `${athlete.name} athlete photo`}
                         fill
                         sizes="(max-width: 768px) 100vw, 18rem"
-                        className={athlete.imageFit === "contain" ? "object-contain" : "object-cover"}
+                        className="object-contain"
                         style={{ objectPosition: athlete.imagePosition ?? "50% 50%" }}
                         priority
                       />
@@ -136,6 +137,9 @@ export default function HomePage() {
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {serviceItems.map((item) => (
             <div key={item.title} className="rounded-3xl border border-white/10 bg-[#101722] p-6">
+              <div className="relative mb-5 h-40 overflow-hidden rounded-2xl border border-white/10">
+                <BrandImage src={item.image} alt={item.imageAlt} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" className="object-cover" />
+              </div>
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1F6AE1]/10 text-lg font-black text-[#2AFF7D]">
                 {item.title.slice(0, 1)}
               </div>
@@ -168,12 +172,14 @@ export default function HomePage() {
         <SectionHeading eyebrow="Media spotlight" title="Content built for athletes, brands, and audiences" intro="NXTG3N media keeps the message authentic, polished, and rooted in the athlete journey." />
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {[
-            { title: "NXTG3N Originals", copy: "Short-form athlete stories and agency updates." },
-            { title: "60 Seconds With...", copy: "Fast, human-first conversations with athletes and partners." },
-            { title: "Athlete Highlights", copy: "Performance clips, milestones, and standout moments." },
+            { title: "NXTG3N Originals", copy: "Short-form athlete stories and agency updates.", image: "/images/editorial/career-development.png", alt: "Illustration of a basketball player entering an arena" },
+            { title: "60 Seconds With...", copy: "Fast, human-first conversations with athletes and partners.", image: "/images/editorial/athlete-branding.png", alt: "Illustration of an athlete in a media production studio" },
+            { title: "Athlete Highlights", copy: "Performance clips, milestones, and standout moments.", image: "/images/editorial/athlete-news.png", alt: "Illustration of a basketball player shooting in an arena" },
           ].map((item) => (
             <div key={item.title} className="rounded-3xl border border-white/10 bg-[#101722] p-6">
-              <div className="mb-5 h-40 rounded-2xl border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(31,106,225,0.3),_transparent_55%),linear-gradient(135deg,_#101722,_#070B0F)]" />
+              <div className="relative mb-5 h-40 overflow-hidden rounded-2xl border border-white/10">
+                <BrandImage src={item.image} alt={item.alt} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
+              </div>
               <h3 className="text-xl font-bold text-white">{item.title}</h3>
               <p className="mt-3 text-sm leading-6 text-[#C7CCD6]">{item.copy}</p>
             </div>
