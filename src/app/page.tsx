@@ -1,3 +1,4 @@
+import { PlaybookCard } from "@/components/playbook-card";
 import Image from "next/image";
 import Link from "next/link";
 import { AthleteCard } from "@/components/athlete-card";
@@ -8,8 +9,10 @@ import { newsItems } from "@/data/news";
 import { brand, serviceItems, storeCategories, trustPillars, valuePillars } from "@/data/site";
 import { ConversionPaths } from "@/components/conversion-paths";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { publishedNews } from "@/lib/published-news";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const latestNews = await publishedNews();
   return (
     <div className="bg-[#0B0E11] text-white">
       <section className="relative overflow-hidden">
@@ -157,7 +160,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {newsItems.slice(0, 3).map((item) => (
+            {latestNews.slice(0, 3).map((item) => (
               <NewsCard key={item.slug} item={item} />
             ))}
           </div>
@@ -263,6 +266,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+    <PlaybookCard />
     </div>
   );
 }

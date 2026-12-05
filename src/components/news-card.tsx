@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getNewsImage, type NewsItem } from "@/data/news";
+import { NewsSource } from "@/components/news-source";
 
 export function NewsCard({ item }: { item: NewsItem }) {
   return (
@@ -24,6 +25,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
       </div>
       <h3 className="mt-5 text-xl font-bold text-white">{item.title}</h3>
       <p className="mt-3 text-sm leading-6 text-[#C7CCD6]">{item.summary}</p>
+      <NewsSource item={item} />
       {item.relatedAthlete ? <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#2AFF7D]">{item.relatedAthlete}</p> : null}
       <Link href={`/news/${item.slug}`} className="mt-5 inline-flex text-sm font-semibold text-white transition hover:text-[#2AFF7D]">
         Read update

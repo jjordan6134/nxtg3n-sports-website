@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
-import { newsItems } from "@/data/news";
+import { publishedNews } from "@/lib/published-news";
 import { athletes } from "@/data/athletes";
 import { authors } from "@/data/authors";
 import { nilGuides } from "@/data/nil-guides";
+import { brand } from "@/data/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://nxtg3nsports.com";
-  const staticRoutes = ["", "/news", "/resources", "/resources/athlete-brand-blueprint", "/resources/campaign-budget-planner", "/talent", "/services", "/partners", "/media", "/about", "/staff", "/apply", "/contact", "/privacy", "/terms", "/editorial-standards"];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const newsItems = await publishedNews();
+  const baseUrl = brand.siteUrl;
+  const staticRoutes = ["", "/store", "/nil-power-playbook", "/resources/nil-readiness-checklist", "/news", "/resources", "/resources/athlete-brand-blueprint", "/resources/campaign-budget-planner", "/talent", "/services", "/partners", "/media", "/about", "/staff", "/apply", "/contact", "/privacy", "/terms", "/editorial-standards"];
 
   const articleRoutes = newsItems.map((item) => `/news/${item.slug}`);
   const athleteRoutes = athletes.map((athlete) => `/talent/${athlete.slug}`);

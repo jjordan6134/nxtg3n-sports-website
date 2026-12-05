@@ -1,4 +1,9 @@
 export type NewsItem = {
+  athleteId?: string;
+  athleteIds?: string[];
+  sourceName?: string;
+  sourceUrl?: string;
+  sourcePublishedAt?: string | null;
   slug: string;
   title: string;
   summary: string;

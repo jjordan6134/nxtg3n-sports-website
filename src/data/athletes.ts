@@ -1,4 +1,5 @@
 export type Athlete = {
+  id?: string;
   slug: string;
   name: string;
   status: string;
@@ -55,6 +56,7 @@ export const athletes: Athlete[] = [
   },
   {
     slug: "vynce-overshown",
+    id: "93c89e32-08a3-4f4a-a56b-4035942ca85e",
     name: "Vynce Overshown",
     status: "King University",
     position: "Guard / Two-Way Guard",
@@ -82,6 +84,7 @@ export const athletes: Athlete[] = [
   },
   {
     slug: "demarcus-barr",
+    id: "c0ef71c0-9479-42e5-b65a-d38613478891",
     name: "De’Marcus Barr",
     status: "Southeast Missouri State Commit",
     position: "Point Guard",
@@ -108,6 +111,7 @@ export const athletes: Athlete[] = [
   },
   {
     slug: "darrion-brooks",
+    id: "6bcc5e6d-25e5-4d6e-b6ea-26789ad92803",
     name: "Darrion Brooks",
     status: "Allegany College of Maryland",
     position: "Wing",
@@ -138,6 +142,7 @@ export const athletes: Athlete[] = [
   },
   {
     slug: "caleb-coleman",
+    id: "3da4f824-d708-47e8-8540-38b561533447",
     name: "Caleb Coleman",
     status: "Professional / International Basketball",
     position: "Forward",
@@ -167,6 +172,7 @@ export const athletes: Athlete[] = [
   },
   {
     slug: "marquis-carver-smith",
+    id: "f0937418-9e90-42cf-89e2-e74da47a473a",
     name: "Marquis Carver-Smith",
     status: "Truman State",
     position: "Guard / Forward",
@@ -197,6 +203,7 @@ export const athletes: Athlete[] = [
   },
   {
     slug: "langston-wilson",
+    id: "27e528ef-6045-41cc-9aef-2c3116800eb2",
     name: "Langston J. Wilson",
     status: "New York Knicks 2026 NBA Summer League",
     position: "Forward",

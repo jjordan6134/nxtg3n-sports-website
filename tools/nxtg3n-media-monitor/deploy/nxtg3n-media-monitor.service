@@ -1,0 +1,21 @@
+[Unit]
+Description=NXTG3N verified source collection and approved-only publishing
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=nxtg3n-monitor
+Group=nxtg3n-monitor
+WorkingDirectory=/opt/nxtg3n-media-monitor
+EnvironmentFile=/etc/nxtg3n-media-monitor.env
+Environment=NXTG3N_KILL_FILE=/var/lib/nxtg3n-media-monitor/STOP_PUBLISHING
+Environment=NXTG3N_ROSTER_PATH=/opt/nxtg3n-media-monitor/media-roster.json
+ExecStart=/usr/bin/flock -n /var/lib/nxtg3n-media-monitor/worker.lock /opt/nxtg3n-media-monitor/.venv/bin/python monitor.py --db /var/lib/nxtg3n-media-monitor/monitor.db cycle --config sources.json --live
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nxtg3n-media-monitor
+TimeoutStartSec=30min
