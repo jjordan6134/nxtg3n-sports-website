@@ -1,38 +1,42 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { StoreProductCard } from "@/components/store-product-card";
 import { SectionHeading } from "@/components/ui";
-import { storeCategories } from "@/data/site";
+import { getPrintifyProducts, printifyConfigured } from "@/lib/printify";
 
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "NXTG3N Merchandise Store",
+  description: "Shop official NXTG3N Sports apparel, athlete collections, and performance-inspired merchandise.",
+  alternates: { canonical: "/store" },
+};
 
-export default function StorePage() {
+export default async function StorePage() {
+  const products = await getPrintifyProducts();
   return (
     <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="Store"
-        title="Store launch in progress"
-        intro="The brand experience is being prepared for future drops, athlete collaborations, and performance collections."
+        eyebrow="Official Store"
+        title="Wear the next generation"
+        intro="Official NXTG3N drops, athlete collections, and performance-inspired gear—selected here and fulfilled by our merchandise partner."
         as="h1"
       />
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        {storeCategories.map((category) => (
-          <article key={category} className="rounded-[2rem] border border-white/10 bg-[#101722] p-6">
-            <div className="mb-5 h-36 rounded-2xl border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(31,106,225,0.25),_transparent_60%),linear-gradient(135deg,_#101722,_#070B0F)]" />
-            <h3 className="text-xl font-bold text-white">{category}</h3>
-            <p className="mt-3 text-sm leading-6 text-[#C7CCD6]">
-              Coming soon to the NXTG3N storefront with athlete-first and culture-led design.
-            </p>
-          </article>
-        ))}
-      </div>
+      {products.length > 0 ? (
+        <div className="mt-12 grid gap-7 sm:grid-cols-2 xl:grid-cols-3">
+          {products.map((product) => <StoreProductCard key={product.id} product={product} />)}
+        </div>
+      ) : (
+        <section className="mt-12 rounded-[2rem] border border-[#2AFF7D]/25 bg-[#101722] p-8 sm:p-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2AFF7D]">Merchandise access</p>
+          <h2 className="mt-4 text-3xl font-black text-white">Shop the current NXTG3N collection</h2>
+          <p className="mt-4 max-w-2xl leading-7 text-[#C7CCD6]">{printifyConfigured ? "The latest catalog is temporarily unavailable here. You can still shop the complete collection through our secure merchandise partner." : "Our live catalog connection is being finalized. The complete collection is available now through our secure merchandise partner."}</p>
+          <Link href="https://nxt-level-athletics.printify.me/" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-full bg-[#1F6AE1] px-6 py-3 font-semibold text-white transition hover:bg-[#2E7BFF]">Shop the collection</Link>
+        </section>
+      )}
 
-      <div className="mt-12 rounded-[2rem] border border-[#1F6AE1]/30 bg-[#101722] p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2AFF7D]">Partnerships</p>
-        <h3 className="mt-4 text-2xl font-black text-white">For merchandise or partnership inquiries</h3>
-        <a href="mailto:nxtgnsportstalentagencyllc@gmail.com?subject=Store%20and%20Merchandise%20Inquiry" className="mt-5 inline-flex text-sm font-semibold text-[#2AFF7D] hover:text-white">
-          nxtgnsportstalentagencyllc@gmail.com
-        </a>
-      </div>
+      <aside className="mt-12 grid gap-5 rounded-[2rem] border border-white/10 bg-[#0B0E11] p-8 md:grid-cols-3">
+        {[["NXTG3N designed", "The storefront and collections are curated for the NXTG3N community."], ["Made to order", "Items are produced after purchase to reduce unnecessary inventory and waste."], ["Secure fulfillment", "Payment, production, shipping, and order support are handled by our merchandise partner."]].map(([title, copy]) => <div key={title}><h2 className="font-bold text-white">{title}</h2><p className="mt-2 text-sm leading-6 text-[#C7CCD6]">{copy}</p></div>)}
+      </aside>
     </div>
   );
 }

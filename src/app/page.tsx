@@ -184,7 +184,7 @@ export default function HomePage() {
       <section className="bg-[#111823]">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:px-8">
           <div>
-            <SectionHeading eyebrow="Store" title="A premium launch experience is coming soon" intro="The NXTG3N store will spotlight athlete collections, performance gear, and future releases designed around the Neural Athlete identity." />
+            <SectionHeading eyebrow="Store" title="Official NXTG3N merchandise" intro="Shop athlete collections, performance-inspired gear, and new releases designed around the Neural Athlete identity." />
             <div className="mt-8 flex flex-wrap gap-3">
               {storeCategories.map((category) => (
                 <span key={category} className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C7CCD6]">
@@ -194,11 +194,11 @@ export default function HomePage() {
             </div>
           </div>
           <div className="rounded-[2rem] border border-white/10 bg-[#0B0E11] p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2AFF7D]">Merch partnerships</p>
-            <h3 className="mt-4 text-3xl font-black text-white">Contact for merchandise and partnerships</h3>
-            <a href="mailto:nxtgnsportstalentagencyllc@gmail.com?subject=Store%20and%20Merchandise%20Inquiry" className="mt-6 inline-flex text-sm font-semibold text-[#2AFF7D] hover:text-white">
-              nxtgnsportstalentagencyllc@gmail.com
-            </a>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2AFF7D]">Shop now</p>
+            <h3 className="mt-4 text-3xl font-black text-white">Find your next NXTG3N look</h3>
+            <Link href="/store" className="mt-6 inline-flex rounded-full bg-[#1F6AE1] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#2E7BFF]">
+              Shop NXTG3N
+            </Link>
           </div>
         </div>
       </section>
