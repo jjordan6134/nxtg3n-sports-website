@@ -18,6 +18,7 @@ export const navItems = [
   { label: "Home", href: "/" },
   { label: "News", href: "/news" },
   { label: "Resources", href: "/resources" },
+  { label: "Store", href: "/store" },
   { label: "Talent", href: "/talent" },
   { label: "Services", href: "/services" },
   { label: "Partners", href: "/partners" },
