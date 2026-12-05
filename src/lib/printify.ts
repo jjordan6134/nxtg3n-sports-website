@@ -10,7 +10,7 @@ export type PrintifyProduct = {
   external?: { id?: string; handle?: string };
 };
 
-type PrintifyProductList = { data: PrintifyProduct[] };
+type PrintifyProductList = { data: PrintifyProduct[]; current_page: number; last_page: number };
 
 export const printifyConfigured = Boolean(process.env.PRINTIFY_API_TOKEN && process.env.PRINTIFY_SHOP_ID);
 
@@ -20,15 +20,26 @@ function printifyHeaders() {
 
 export async function getPrintifyProducts(): Promise<PrintifyProduct[]> {
   if (!printifyConfigured) return [];
-  const response = await fetch(`${API_BASE}/shops/${process.env.PRINTIFY_SHOP_ID}/products.json?limit=100`, {
-    headers: printifyHeaders(), next: { revalidate: 900, tags: ["printify-products"] },
-  });
-  if (!response.ok) {
-    console.error(`Printify product sync failed with status ${response.status}.`);
+  const products: PrintifyProduct[] = [];
+  try {
+    let page = 1;
+    let lastPage: number;
+    do {
+      const response = await fetch(`${API_BASE}/shops/${process.env.PRINTIFY_SHOP_ID}/products.json?limit=50&page=${page}`, {
+        headers: printifyHeaders(), next: { revalidate: 900, tags: ["printify-products"] },
+      });
+      if (!response.ok) throw new Error(`status ${response.status}`);
+      const result = (await response.json()) as PrintifyProductList;
+      if (!Array.isArray(result.data) || result.current_page !== page || !Number.isSafeInteger(result.last_page) || result.last_page < page) throw new Error("invalid pagination response");
+      products.push(...result.data.filter((product) => product.visible));
+      lastPage = result.last_page;
+      page += 1;
+    } while (page <= lastPage);
+    return products;
+  } catch (error) {
+    console.error("Printify product sync failed.", error);
     return [];
   }
-  const result = (await response.json()) as PrintifyProductList;
-  return result.data.filter((product) => product.visible);
 }
 
 export async function getPrintifyProduct(id: string): Promise<PrintifyProduct | null> {

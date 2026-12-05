@@ -30,7 +30,7 @@ export default async function StorePage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2AFF7D]">Merchandise access</p>
           <h2 className="mt-4 text-3xl font-black text-white">Shop the current NXTG3N collection</h2>
           <p className="mt-4 max-w-2xl leading-7 text-[#C7CCD6]">{printifyConfigured ? "The latest catalog is temporarily unavailable here. You can still shop the complete collection through our secure merchandise partner." : "Our live catalog connection is being finalized. The complete collection is available now through our secure merchandise partner."}</p>
-          <Link href="https://nxt-level-athletics.printify.me/" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-full bg-[#1F6AE1] px-6 py-3 font-semibold text-white transition hover:bg-[#2E7BFF]">Shop the collection</Link>
+          <Link href={process.env.PRINTIFY_STORE_URL || "https://nxt-level-athletics.printify.me/"} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-full bg-[#1F6AE1] px-6 py-3 font-semibold text-white transition hover:bg-[#2E7BFF]">Shop the collection</Link>
         </section>
       )}
 
